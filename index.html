@@ -83,7 +83,9 @@ button,select,input{font:inherit;color:inherit}
 .mark{flex:none;display:flex;align-items:center;color:var(--ink)}
 .mark svg{display:block;width:46px;height:auto}
 .wm{display:flex;min-width:0;color:var(--ink)}
-.wm .nm{display:block;height:28px;width:auto}
+.wm .nm{display:block;height:22px;width:auto}
+@media (max-width:389px){.wm .nm{height:20px}}
+@media (max-width:359px){.wm .nm{height:18px}}
 .meter{display:flex;align-items:center;gap:8px;flex:none}
 .lamp{width:10px;height:10px;border-radius:50%;background:var(--lamp-off);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25);transition:background .08s,box-shadow .08s}
 .lamp.on{background:var(--lamp);box-shadow:0 0 0 1px rgba(0,0,0,.2),0 0 10px 2px color-mix(in srgb,var(--lamp) 60%,transparent)}
@@ -257,7 +259,6 @@ input[type=range]::-moz-range-thumb{width:16px;height:28px;border:1px solid var(
   .dial .dl{font-size:7.5px;letter-spacing:-.02em}
   .tools{gap:4px}
   .mark svg{width:38px}
-  .wm .nm{height:23px}
 }
 
 /* ===== header, counter window, wide layouts, boot screen ===== */
@@ -430,6 +431,7 @@ html:not([lang=ru]):not([lang=en]) .langmenu .key{font-size:13px;padding-left:10
 @media (min-width:700px) and (min-height:700px){.bt{zoom:1.25}}
 @media (max-width:420px){.bt-scale .tk{bottom:46px}.bt-scale .lb{bottom:24px}.bt-dial::after,.bt-needle{bottom:46px}.bt-lamps{gap:12px}}
 #sndBtn{width:auto;padding:0 10px;gap:7px;font:600 10px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+@media (max-width:519px){#sndBtn span{display:none}#sndBtn{width:36px;padding:0}}
 .bt-snd{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:3px;background:var(--key);box-shadow:inset 0 1px 0 var(--key-top),0 1px 0 var(--key-sh);color:var(--b-ink);font:600 10px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;padding:8px 9px;cursor:pointer;touch-action:manipulation;white-space:nowrap}
 .bt-snd svg{display:block}
 .bt-snd:focus-visible{outline:0;background:var(--key-top)}
