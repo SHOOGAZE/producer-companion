@@ -242,7 +242,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:28px;border:1px solid var(
 .bar>div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .bar .key{min-height:48px;flex-direction:column;gap:3px}
 .bar .key small{font:500 10px/1 var(--f-mono);opacity:.7;letter-spacing:.08em}
-.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,8px);z-index:30;background:var(--ink);color:var(--on-ink);font:500 12px/1 var(--f-mono);padding:9px 12px;border-radius:3px;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,8px);z-index:95;background:var(--ink);color:var(--on-ink);font:500 12px/1 var(--f-mono);padding:9px 12px;border-radius:3px;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .foot{font:400 11px/1.5 var(--f-mono);color:var(--ink2);text-align:center;margin:2px 0 0}
 
@@ -335,13 +335,10 @@ html:not([lang=ru]):not([lang=en]) .langmenu .key{font-size:13px;padding-left:10
 .sv-a{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 14px 14px}
 .fid{position:fixed;inset:0;z-index:90;background:var(--bg);overflow:auto;display:flex;align-items:center;justify-content:center;overscroll-behavior:contain;
   padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-#fKeys{gap:8px}
-#fKeys .key{min-height:clamp(60px,12.5vh,108px)}
-#fKeys .key small{font:500 12px/1 var(--f-mono);opacity:.85}
 .fid-in{width:100%;max-width:420px;display:flex;flex-direction:column;gap:18px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .fid-h{display:flex;align-items:center;justify-content:space-between}
 .fid-h b{font:600 11px/1 var(--f-mono);letter-spacing:.26em;text-transform:uppercase}
-.knobwrap{position:relative;width:min(74vw,270px,40vh);aspect-ratio:1;margin:2px auto;touch-action:none;cursor:grab}
+.knobwrap{position:relative;width:min(80vw,310px,43vh);aspect-ratio:1;margin:2px auto;touch-action:none;cursor:grab}
 .knobwrap.drag{cursor:grabbing}
 .knobwrap::before{content:"";position:absolute;inset:0;border-radius:50%;
   background:repeating-conic-gradient(from -.4deg,var(--ink2) 0 .8deg,transparent .8deg 15deg);
@@ -354,7 +351,26 @@ html:not([lang=ru]):not([lang=en]) .langmenu .key{font-size:13px;padding-left:10
   -webkit-mask:radial-gradient(circle closest-side,transparent 0 79%,#000 80% 100%);mask:radial-gradient(circle closest-side,transparent 0 79%,#000 80% 100%)}
 .rotor::after{content:"";position:absolute;inset:27%;border-radius:50%;background:conic-gradient(#8b8d88,#c9cbc6,#8b8d88,#c9cbc6,#8b8d88);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 0 1px rgba(0,0,0,.25)}
 .rotor i{position:absolute;left:50%;top:5%;width:5px;height:15%;margin-left:-2.5px;background:var(--lamp);border-radius:1px;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
-.fid .lcd .big{font-size:40px}
+.flcd{flex-direction:column;align-items:stretch;justify-content:space-between;gap:8px;width:100%;height:clamp(156px,25vh,204px);padding:12px 14px;border:0;text-align:left;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ftop,.fbot{display:flex;align-items:center;justify-content:space-between;gap:10px;font:500 10px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--screen-dim)}
+.fname{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center}
+.fname>span{min-width:0;max-width:100%;font:600 38px/1.18 var(--f-mono);overflow-wrap:anywhere;text-wrap:balance}
+.flcd[data-sz=m] .fname>span{font-size:29px}
+.flcd[data-sz=s] .fname>span{font-size:22px}
+.flcd[data-sz=xs] .fname>span{font-size:17px}
+.fname .w{display:inline-block;white-space:nowrap}
+.fname .w.long{display:inline;white-space:normal}
+.fname .u{position:relative;display:inline-block;white-space:pre}
+.fname .u b{font:inherit;opacity:0;transition:opacity .42s ease}
+.fname .u i{position:absolute;left:50%;top:0;transform:translateX(-50%);font-style:normal;opacity:.6;white-space:pre;transition:opacity .34s ease}
+.fname .u.on b{opacity:1}
+.fname .u.on i{opacity:0}
+.flcd.noise:not(.forming) .u b,.flcd.noise:not(.forming) .u i{transition-duration:.14s}
+.fbot i{flex:none;width:8px;height:8px;border-radius:50%;background:#3a3d39;transition:background .15s}
+.flcd.saved .fbot i{background:var(--lamp);box-shadow:0 0 8px var(--lamp)}
+.flcd.lock .ftop,.flcd.hold .ftop,.flcd.hold .fbot{color:var(--screen-ink)}
+.flcd.hold{outline:2px solid var(--lamp);outline-offset:2px}
+.khub{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;pointer-events:none;font:700 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:#151615;text-shadow:0 1px 0 rgba(255,255,255,.55)}
 
 /* boot screen: a backlit radio dial that tunes in and locks onto PC */
 #boot{position:fixed;inset:0;z-index:100;background:var(--b-bg) var(--tex);color:var(--b-ink);display:flex;align-items:center;justify-content:center;
@@ -450,9 +466,7 @@ html:not([lang=ru]):not([lang=en]) .langmenu .key{font-size:13px;padding-left:10
   .fid-in{max-width:760px;margin:auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 24px;align-items:center}
   .fid-h{grid-column:1/-1}
   .knobwrap{grid-column:1;grid-row:2/4;width:min(62vh,230px);margin:0}
-  .fid .lcd{grid-column:2;grid-row:2}
-  #fKeys{grid-column:2;grid-row:3}
-  #fKeys .key{min-height:clamp(52px,20vh,84px)}
+  .fid .flcd{grid-column:2;grid-row:2/4;height:min(64vh,230px)}
 }
 @media (orientation:landscape) and (max-height:520px) and (min-width:760px){
   .mod{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:12px;align-items:start}
@@ -508,9 +522,12 @@ html:not([lang=ru]):not([lang=en]) .langmenu .key{font-size:13px;padding-left:10
 <div class="fid" id="fid" role="dialog" aria-label="Fidget" hidden>
   <div class="fid-in">
     <div class="fid-h"><b>FIDGET</b><button class="ib" data-a="fidclose" id="fidClose" type="button"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div>
-    <div class="lcd"><span class="big" id="fCnt">0000</span><span class="side" data-t="fid_hint">spin · click</span></div>
-    <div class="knobwrap" id="fKnob"><div class="rotor" id="fRotor"><i></i></div></div>
-    <div class="grid4" id="fKeys"><button class="key" data-a="fkey" aria-pressed="false" type="button"><small>01</small></button><button class="key" data-a="fkey" aria-pressed="false" type="button"><small>02</small></button><button class="key" data-a="fkey" aria-pressed="false" type="button"><small>03</small></button><button class="key" data-a="fkey" aria-pressed="false" type="button"><small>04</small></button><button class="key" data-a="fkey" aria-pressed="false" type="button"><small>05</small></button><button class="key" data-a="fkey" aria-pressed="false" type="button"><small>06</small></button><button class="key" data-a="fkey" aria-pressed="false" type="button"><small>07</small></button><button class="key" data-a="fkey" aria-pressed="false" type="button"><small>08</small></button></div>
+    <button class="lcd flcd" id="fDisp" type="button" data-sz="l">
+      <span class="ftop"><span id="fCat"></span><span id="fPos"></span></span>
+      <span class="fname"><span id="fName"></span></span>
+      <span class="fbot"><span id="fHint"></span><i></i></span>
+    </button>
+    <div class="knobwrap" id="fKnob"><div class="rotor" id="fRotor"><i></i></div><span class="khub" id="fHub"></span></div>
   </div>
 </div>
 <div class="device">
@@ -1929,11 +1946,11 @@ Object.assign(I18N.en,{"nl_auto": "Auto (app language)", "nl_mix": "Mix · all l
 Object.assign(I18N.es,{"nl_auto": "Auto (idioma de la app)", "nl_mix": "Mezcla · todos", "ns_kao": "Kaomoji", "ns_sym": "Glifos"});
 Object.assign(I18N.de,{"nl_auto": "Auto (App-Sprache)", "nl_mix": "Mix · alle Sprachen", "ns_kao": "Kaomoji", "ns_sym": "Glyphen"});
 Object.assign(I18N.fr,{"nl_auto": "Auto (langue de l’app)", "nl_mix": "Mix · toutes langues", "ns_kao": "Kaomoji", "ns_sym": "Glyphes"});
-Object.assign(I18N.ru,{fid_close:'Закрыть',fid_hint:'крути · щёлкай'});
-Object.assign(I18N.en,{fid_close:'Close',fid_hint:'spin · click'});
-Object.assign(I18N.es,{fid_close:'Cerrar',fid_hint:'gira · pulsa'});
-Object.assign(I18N.de,{fid_close:'Schließen',fid_hint:'drehen · klicken'});
-Object.assign(I18N.fr,{fid_close:'Fermer',fid_hint:'tourne · clique'});
+Object.assign(I18N.ru,{fid_c3:'Всё',fid_close:'Закрыть',fid_hint:'тап: сохранить · держи: копия',fid_c0:'Артист',fid_c1:'Трек',fid_c2:'Альбом',fid_rel:'отпусти: копия',fid_saved:'сохранено'});
+Object.assign(I18N.en,{fid_c3:'Any',fid_close:'Close',fid_hint:'tap: save · hold: copy',fid_c0:'Artist',fid_c1:'Track',fid_c2:'Album',fid_rel:'release to copy',fid_saved:'saved'});
+Object.assign(I18N.es,{fid_c3:'Todo',fid_close:'Cerrar',fid_hint:'toca: guardar · mantén: copiar',fid_c0:'Artista',fid_c1:'Pista',fid_c2:'Álbum',fid_rel:'suelta y copia',fid_saved:'guardado'});
+Object.assign(I18N.de,{fid_c3:'Alles',fid_close:'Schließen',fid_hint:'tippen: sichern · halten: kopie',fid_c0:'Artist',fid_c1:'Track',fid_c2:'Album',fid_rel:'loslassen: kopie',fid_saved:'gespeichert'});
+Object.assign(I18N.fr,{fid_c3:'Tout',fid_close:'Fermer',fid_hint:'toucher : garder · tenir : copier',fid_c0:'Artiste',fid_c1:'Titre',fid_c2:'Album',fid_rel:'lâcher : copier',fid_saved:'gardé'});
 I18N.ja={
   dl_vibe:'01 ヴァイブ',dl_names:'02 ネーム',dl_concept:'03 コンセプト',
   n_vibe:'ヴァイブ',n_names:'ネーム',n_concept:'コンセプト',
@@ -1963,7 +1980,7 @@ I18N.ja={
   fam_all:'すべて',fam_club:'クラブ',fam_bass:'ベース',fam_soft:'ソフト',fam_dark:'ダーク',c_gens:'生成回数',snd_on:'サウンド：オン',snd_off:'サウンド：オフ',kbd:'キー：1–3 モジュール · G 生成 · M サウンド'
 };
 Object.assign(I18N.ja,{"sh_png": "PNG · 共有", "sh_print": "印刷 · A4", "sv_t": "保存済み", "sv_save": "保存", "sv_ok": "保存しました", "sv_dup": "保存済みです", "sv_empty": "まだ何もありません。結果の下の「保存」を押してください。", "sv_copy": "コピー", "sv_del": "削除", "sv_clr": "すべて消去", "sv_clr_q": "保存したものをすべて削除しますか？", "sv_k_vibe": "ヴァイブ", "sv_k_names": "ネーム", "sv_k_tracks": "トラックリスト", "sv_k_concept": "コンセプト", "lk_on": "固定中", "lk_off": "固定"});
-Object.assign(I18N.ja,{"ns_cos": "宇宙", "ns_tape": "テープ", "fd_show": "開く", "fd_hide": "閉じる", "nl_auto": "自動（アプリの言語）", "nl_mix": "ミックス · 全言語", "ns_kao": "顔文字", "ns_sym": "記号", fid_close:'閉じる',fid_hint:'回す · 押す'});
+Object.assign(I18N.ja,{"ns_cos": "宇宙", "ns_tape": "テープ", "fd_show": "開く", "fd_hide": "閉じる", "nl_auto": "自動（アプリの言語）", "nl_mix": "ミックス · 全言語", "ns_kao": "顔文字", "ns_sym": "記号", fid_c3:'すべて',fid_close:'閉じる',fid_hint:'タップで保存 · 長押しでコピー',fid_c0:'アーティスト',fid_c1:'トラック',fid_c2:'アルバム',fid_rel:'離すとコピー',fid_saved:'保存済み'});
 Object.assign(I18N.ru,{"ns_human": "Живой", "note_tracks": "Названия берут стиль и язык из блока выше и опираются на эмоции и жанр из Vibe. Темп и тональности следуют жанру и рисуют кривую энергии."});
 Object.assign(I18N.en,{"ns_human": "Human", "note_tracks": "Titles use the style and language above and lean on the emotions and genre from Vibe. Tempo and keys follow the genre and shape an energy curve."});
 Object.assign(I18N.es,{"ns_human": "Humano", "note_tracks": "Los títulos usan el estilo y el idioma de arriba y se apoyan en las emociones y el género de Vibe. El tempo y las tonalidades siguen el género y trazan una curva de energía."});
@@ -2387,10 +2404,6 @@ const A={
   'setlang':b=>{closeLangMenu();setLang(b.dataset.v,true);},
   'fam':b=>{state.fam=b.dataset.v;drawGenres();syncUI();},
   'fidclose':()=>closeFid(),
-  'fkey':b=>{
-    b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));
-    if($$('#fKeys .key[aria-pressed=true]').length===8){SND.play('copy');setTimeout(()=>$$('#fKeys .key').forEach(k=>k.setAttribute('aria-pressed','false')),650);}
-  },
   'snd':()=>{SND.on=!SND.on;if(!SND.on)SND.bootStop();try{localStorage.setItem('pc-snd',SND.on?'1':'0');}catch(e){}updSnd();toast(t(SND.on?'snd_on':'snd_off'));if(SND.on){SND.unlock();SND.play('sw');}},
   'skin':()=>applySkin(SKINS[(SKINS.indexOf(skin)+1)%SKINS.length],true),
   'mode':b=>show(b.dataset.v),
@@ -2518,7 +2531,7 @@ function svDraw(){
   $('#svClear').hidden=!SV.list.length;
   $('#svList').innerHTML=SV.list.length?'<div class="grp">'+SV.list.map((x,i)=>{
     const d=new Date(x.ts),ds=isNaN(d)?'':d.toLocaleDateString(LANG,{day:'2-digit',month:'2-digit'});
-    return '<article class="sv-i"><button class="sv-t" data-a="svopen" data-i="'+i+'" type="button"><small>'+esc(t('sv_k_'+x.k))+(ds?' · '+ds:'')+'</small><b>'+esc(x.ti)+'</b></button>'+
+    return '<article class="sv-i"><button class="sv-t" data-a="svopen" data-i="'+i+'" type="button"><small>'+esc(t(/^fid[0-3]$/.test(x.k)?'fid_c'+x.k[3]:'sv_k_'+x.k))+(ds?' · '+ds:'')+'</small><b>'+esc(x.ti)+'</b></button>'+
       '<pre class="sv-x">'+esc(x.tx)+'</pre>'+
       '<div class="sv-a"><button class="key" data-a="svcopy" data-i="'+i+'" type="button">'+IC.copy+t('sv_copy')+'</button><button class="key" data-a="svdel" data-i="'+i+'" type="button">'+t('sv_del')+'</button></div></article>';
   }).join('')+'</div>':'<p class="sv-empty">'+esc(t('sv_empty'))+'</p>';
@@ -2833,8 +2846,222 @@ function runBoot(){
   try{$('#btPwr').focus({preventScroll:true});}catch(e){}
 }
 
-/* ---------- fidget: a knurled metal knob with 24 detents and 8 keys; opened by tapping the PC mark three times ---------- */
-const FID={open:false,a:0,v:0,cnt:0,det:15,raf:0,drag:false,pa:0,pt:0,lt:0};
+/* ---------- fidget: one knurled wheel that mints names; opened by tapping the PC mark three times ----------
+   forward: a fast spin breaks the name into signs, slowing down it clicks together letter by letter
+   backward: walks back through everything already minted · centre tap: artist / track / album
+   display tap: save · hold: copy */
+const FID={open:false,a:0,v:0,det:15,raf:0,drag:false,pa:0,pt:0,lt:0,cat:3,hist:[],i:-1,pend:null,tm:0,turn:2,dir:1,spin:false,form:false,fr:0,still:0,sx:0};
+const FNOISE=[...'░▒▓/\\_·Ø#+=<>*%$&01'];
+try{const j=JSON.parse(localStorage.getItem('pc-fid')||'null');
+  if(j&&Array.isArray(j.h)){FID.hist=j.h.filter(x=>x&&typeof x.s==='string'&&[0,1,2,3].includes(x.c)).slice(-60);FID.i=Math.max(0,Math.min(FID.hist.length-1,j.i|0));if(!FID.hist.length)FID.i=-1;FID.cat=j.v===2&&[0,1,2,3].includes(j.cat)?j.cat:3;}}catch(e){}
+function fidStore(){try{localStorage.setItem('pc-fid',JSON.stringify({v:2,h:FID.hist,i:FID.i,cat:FID.cat}));}catch(e){}}
+/* at most one accent, so the result stays a name you can actually use */
+function fidAccent(s){
+  if(/[぀-鿿]/.test(s))return s;
+  const w=s.split(' '),o=[];
+  if(/[Oo]/.test(s))o.push(()=>s.replace(/[Oo]/,m=>m==='O'?'Ø':'ø'));
+  if(w.length===2)o.push(()=>w.join('_').toLowerCase(),()=>w.join('·'));
+  if(w.length===1&&w[0].length>3&&!/[-_·]/.test(s))o.push(()=>'_'+s.toLowerCase(),()=>s.toLowerCase()+'_');
+  return o.length?pick(o)():s;
+}
+/* words and short lines in the six languages of the interface */
+const FWORLD={
+en:'afterglow|low tide|soft static|nobody home|paper moon|slow signal|blue hour|undertow|first frost|empty platform|night swim|dim lantern|salt air|half asleep|open window|distant radio',
+ru:'изморось|полынья|тихий гул|сумерки|эхо во дворе|последний трамвай|шорох|белый шум|первый снег|пустой перрон|долгая ночь|оттепель|марево|поздний свет|открытое окно|далёкое радио',
+es:'marea baja|ruido blanco|luz de sal|madrugada|sobremesa|niebla|eco lejano|resplandor|noche larga|andén vacío|llovizna|penumbra|ventana abierta|radio lejana|primera helada',
+de:'Fernweh|Nachtschicht|Rauschen|Dämmerung|leises Licht|Waldeinsamkeit|Zwischenraum|Morgengrauen|Nieselregen|Nachhall|leerer Bahnsteig|erster Frost|offenes Fenster|Funkstille|Abendrot',
+fr:'brume|l’heure bleue|silence radio|lueur|dernier métro|pluie fine|déjà-vu|crépuscule|quai désert|nuit blanche|premier gel|fenêtre ouverte|marée basse|clair-obscur|rumeur lointaine',
+ja:'木漏れ日|終電|余韻|霧雨|静寂|薄明かり|夜光虫|波打ち際|初霜|夕凪|朝靄|残響|白夜|遠雷|宵の口|花曇り'};
+const FLANGS=Object.keys(FWORLD);
+function fidWorld(){const l=pick(FLANGS);return {f:pick(FWORLD[l].split('|')),l};}
+function fidPair(){
+  let a,b,g=0;
+  do{a=fidWorld();b=fidWorld();g++;}while(g<40&&(a.l===b.l||[...a.f+b.f].length>24));
+  return {f:a.f+pick([' × ',' / ',' · ',' — ',' + '])+b.f,l:a.l+' + '+b.l};
+}
+/* things that are not words: codes, coordinates, signals, faces */
+function fidSign(){
+  const w=()=>pick(['signal','noise','echo','tide','static','drift','night','loop']),az='abcdefghijklmnopqrstuvwxyz',
+    br='⠁⠃⠉⠙⠑⠋⠛⠓⠊⠚⠅⠇⠍⠝⠕⠏⠟⠗⠎⠞⠥⠧⠺⠭⠽⠵',
+    mo='.- -... -.-. -.. . ..-. --. .... .. .--- -.- .-.. -- -. --- .--. --.- .-. ... - ..- ...- .-- -..- -.-- --..'.split(' ');
+  return pick([
+    ()=>({f:[...w()].map(c=>br[az.indexOf(c)]).join(''),l:'braille'}),
+    ()=>({f:[...pick(['sos','air','sea','ten','mist'])].map(c=>mo[az.indexOf(c)].replace(/\./g,'·').replace(/-/g,'−')).join(' '),l:'morse'}),
+    ()=>({f:(Math.random()*180-90).toFixed(3)+'° '+(Math.random()*360-180).toFixed(3)+'°',l:'geo'}),
+    ()=>({f:pick([()=>ri(18,880)+'.'+ri(0,9)+' Hz',()=>pad(ri(0,23),2)+':'+pad(ri(0,59),2)+':'+pad(ri(0,59),2),()=>ri(87,107)+'.'+ri(0,9)+' FM'])(),l:'num'}),
+    ()=>({f:pick(['rec_','untitled_','take_','tape_','field_','IMG_'])+pad(ri(1,999),pick([2,3,4]))+pick(['.wav','.aif','.mid','.tmp','']),l:'file'}),
+    ()=>({f:pickN(['∿','◌','○','◎','●','△','▽','□','◇','✕','＋','≋','⌁','∷','⊙','☾','✶'],ri(3,6)).join(' '),l:'sign'}),
+    ()=>({f:[...w().slice(0,4)].map(c=>c.charCodeAt(0).toString(2).padStart(8,'0')).slice(0,2).join(' '),l:'bin'}),
+    ()=>({f:pick(KAO),l:'kao'})
+  ])();
+}
+/* the older name generators, in a random style and language each time */
+function fidGen(c){
+  const style=Math.random()<.14?pick(['kao','sym']):pick(NB),lang=pick(FLANGS);
+  let f=c===0?makeAlias(style,lang.toUpperCase(),pick(['word','pair','pair','code'])):makeTitle(style,lang.toUpperCase());
+  if(style!=='kao'&&style!=='sym'&&Math.random()<(c===0?.4:.2))f=fidAccent(f);
+  return {f,l:lang,style};
+}
+function fidMake(){
+  const c=FID.cat,recent=new Set(FID.hist.slice(-40).map(x=>x.f||x.s));let o,g=0;
+  do{
+    const r=Math.random();
+    if(c===3)o=r<.46?fidWorld():r<.6?fidPair():r<.76?fidSign():fidGen(rnd(2));
+    else o=r<.5?fidWorld():fidGen(c);
+    g++;
+  }while(g<30&&(recent.has(o.f)||(c===2&&o.style&&o.style!=='kao'&&/\d| [IVX]+$/.test(o.f))));
+  return {s:o.f,f:o.f,c,l:o.l};
+}
+const FSEG=window.Intl&&Intl.Segmenter?new Intl.Segmenter():null;
+const fidGraph=s=>FSEG?Array.from(FSEG.segment(s),x=>x.segment):Array.from(s);
+/* letters form one by one */
+function fidUnits(f){
+  const u=[];
+  f.split(/( +)/).forEach((w,wi)=>{
+    if(!w)return;
+    if(/^ +$/.test(w))u.push({t:w,sp:true,w:wi});
+    else for(const g of fidGraph(w))u.push({t:g,sp:false,w:wi});
+  });
+  return u;
+}
+const fidNoise=()=>RM?'·':pick(FNOISE);
+/* width in monospace letters: Japanese and other full-width signs take about 1.7 */
+const fidWide=s=>fidGraph(s).reduce((n,c)=>n+(/[\u3000-\u9fff\uff00-\uff60]/.test(c)?1.7:1),0);
+function fidRender(it,units,isOn,noise){
+  const box=$('#fName'),f=it.f||it.s;box.textContent='';
+  $('#fDisp').dataset.sz=(n=>n<=10?'l':n<=18?'m':n<=34?'s':'xs')(fidWide(f));
+  box.lang=/^[a-z]{2}$/.test(it.l||'')?it.l:'';
+  let w=null,wi=-1;const els=[];
+  units.forEach((x,k)=>{
+    if(x.sp){box.appendChild(document.createTextNode(x.t));els.push(null);return;}
+    if(x.w!==wi){wi=x.w;w=document.createElement('span');w.className='w'+(fidWide(units.filter(y=>y.w===wi).map(y=>y.t).join(''))>12?' long':'');box.appendChild(w);}
+    const e=document.createElement('span'),b=document.createElement('b'),i=document.createElement('i');
+    e.className='u'+(isOn(k)?' on':'');b.textContent=x.t;i.textContent=isOn(k)?'':noise(k);e.append(b,i);w.appendChild(e);els.push(e);
+  });
+  return FID.els=els;
+}
+function fidMeta(){
+  const p=FID.pend,cur=p?p.it:FID.hist[FID.i];if(!cur)return;
+  /* the label names the text on the screen, so it waits until the old one is gone */
+  if(!(p&&p.old))$('#fCat').textContent=t('fid_c'+cur.c)+(cur.l?' · '+cur.l:'');
+  const len=FID.hist.length+(p&&p.idx<0?1:0),at=!p?FID.i:p.idx<0?len-1:p.idx;$('#fPos').textContent=pad(at+1,2)+' / '+pad(len,2);
+  const sv=!p&&SV.list.some(x=>x.tx===cur.s);
+  $('#fDisp').classList.toggle('saved',sv);
+  $('#fHint').textContent=t(sv?'fid_saved':'fid_hint');
+  $('#fHub').textContent=t('fid_c'+FID.cat);
+}
+/* a stored name; one that was stopped half way keeps its symbols */
+function fidDraw(){
+  const cur=FID.hist[FID.i];if(!cur)return;
+  $('#fDisp').classList.remove('noise','forming');
+  fidRender(cur,fidUnits(cur.f||cur.s),k=>!(cur.n&&k in cur.n),k=>cur.n[k]);fidMeta();
+}
+function fidHaltForm(){cancelAnimationFrame(FID.fr);clearTimeout(FID.fr2);FID.form=false;$('#fDisp').classList.remove('forming');}
+/* the letters that can be read on the screen right now, and the places that show symbols */
+const fidLit=()=>(FID.els||[]).filter(e=>e&&e.classList.contains('on'));
+const fidDark=()=>(FID.els||[]).filter(e=>e&&!e.classList.contains('on'));
+function fidDissolve(list,k){for(const e of pickN(list,k)){e.lastChild.textContent=fidNoise();e.classList.remove('on');}}
+function fidChurn(k){for(const e of pickN(fidDark(),k))e.lastChild.textContent=fidNoise();}
+/* idx<0 is a fresh name, otherwise one from the history. While the previous text can still be read
+   it stays on the screen and falls apart; the new one takes its place once only symbols are left. */
+function fidStart(idx){
+  fidHaltForm();
+  const it=idx<0?fidMake():FID.hist[idx],units=fidUnits(it.f||it.s),order=units.map((_,k)=>k).filter(k=>!units[k].sp&&!(it.n&&k in it.n));
+  for(let k=order.length-1;k>0;k--){const j=rnd(k+1);[order[k],order[j]]=[order[j],order[k]];}
+  const nz=units.map(x=>x.sp?'':fidNoise());
+  FID.pend={it,units,order,nz,idx,old:true,els:null};
+  if(!fidLit().length)fidSwitch();
+  $('#fDisp').classList.add('noise');fidMeta();
+}
+function fidSwitch(){
+  const p=FID.pend;if(!p||!p.old)return;
+  p.els=fidRender(p.it,p.units,()=>false,k=>p.nz[k]);p.old=false;fidMeta();
+}
+/* speed decides how much one movement disturbs: a slow turn takes a letter or two, a fast one everything */
+function fidAmount(n){const v=Math.abs(FID.v);return RM||v>=.7?n:v>=.45?Math.ceil(n/2):v>=.2?2:1;}
+function fidMorph(){
+  const p=FID.pend;if(!p)return;p.done=false;
+  if(p.old&&!fidLit().length)fidSwitch();
+  const dark=fidDark().length,lit=fidLit();
+  fidChurn(fidAmount(dark));fidDissolve(lit,fidAmount(lit.length));
+}
+function fidLock(){
+  const p=FID.pend;if(!p)return;fidHaltForm();fidSwitch();
+  if(p.idx<0){
+    const it=p.it,dark=p.order.filter(k=>!p.els[k].classList.contains('on'));
+    if(dark.length){
+      it.n={};dark.sort((a,b)=>a-b).forEach(k=>{it.n[k]=p.els[k].lastChild.textContent;});
+      it.s=p.units.map((x,k)=>k in it.n?it.n[k]:x.t).join('');
+    }
+    FID.hist.push(it);if(FID.hist.length>60)FID.hist.shift();FID.i=FID.hist.length-1;
+  }else FID.i=p.idx;
+  FID.pend=null;FID.turn=2;fidDraw();fidStore();
+  const d=$('#fDisp');d.classList.add('lock');setTimeout(()=>d.classList.remove('lock'),350);
+  SND.play('tap');
+}
+const fidGoal=p=>p.half?Math.floor(p.order.length/2):p.order.length;
+/* complete the text at once */
+function fidFinish(){
+  const p=FID.pend;if(!p)return;fidHaltForm();fidSwitch();
+  let n=p.order.filter(k=>p.els[k].classList.contains('on')).length;
+  for(const k of p.order){if(n>=fidGoal(p))break;if(!p.els[k].classList.contains('on')){p.els[k].classList.add('on');n++;}}
+  fidLock();
+}
+/* the text has formed; it goes into the history only once the finger has left the wheel */
+function fidArrive(){
+  const p=FID.pend;if(!p)return;FID.form=false;
+  if(FID.drag)p.done=true;else fidLock();
+}
+/* the wheel is at rest: what is left of the old text falls apart (FOLD), then the new one forms
+   at an even pace, FMS for the whole of it. A wheel stopped by the finger gets only half way
+   (history is always shown as it was). */
+const FMS=1200,FOLD=220;
+function fidSettle(half){
+  const p=FID.pend;if(!p||FID.form)return;
+  const N=p.order.length;p.half=!!half&&p.idx<0&&N>1;p.done=false;
+  const goal=fidGoal(p),per=FMS/Math.max(1,N);
+  if(RM){fidSwitch();p.order.slice(0,goal).forEach(k=>p.els[k].classList.add('on'));fidArrive();return;}
+  FID.form=true;
+  const oldN=p.old?fidLit().length:0;
+  let t0=performance.now(),last=t0,queue=null,need=0,shown=0;
+  const frame=now=>{
+    if(FID.pend!==p||!FID.form)return;
+    if(p.old){
+      const keep=oldN-Math.ceil(oldN*Math.min(1,Math.max(0,now-t0)/(FOLD*.55))),lit=fidLit();
+      if(lit.length>keep)fidDissolve(lit,lit.length-keep);
+      if(!oldN||now-t0>=FOLD){fidSwitch();t0=now;}
+    }else{
+      if(!queue){
+        $('#fDisp').classList.add('forming');
+        queue=p.order.filter(k=>!p.els[k].classList.contains('on'));need=Math.max(0,goal-(N-queue.length));
+      }
+      const k=Math.max(0,Math.min(need,Math.floor((now-t0)/per)));
+      if(k>shown){while(shown<k)p.els[queue[shown++]].classList.add('on');fidTick(false);}
+      if(shown>=need){FID.fr2=setTimeout(fidArrive,440);return;}
+    }
+    if(now-last>110){last=now;fidChurn(Infinity);}
+    FID.fr=requestAnimationFrame(frame);
+  };
+  FID.fr=requestAnimationFrame(frame);
+}
+function fidNew(){fidHaltForm();FID.pend=null;fidStart(-1);fidSettle();}
+function fidBack(){
+  if(FID.i<=0)return false;FID.i--;fidDraw();fidStore();return true;
+}
+/* one detent of the wheel: the text only comes apart here, fidSettle forms it once the wheel stops.
+   Forward past the newest name makes a fresh one, backward walks the history. */
+function fidStep(dir){
+  if(dir!==FID.dir){FID.dir=dir;FID.turn=2;}
+  fidHaltForm();
+  const p=FID.pend,n=FID.hist.length,at=!p?FID.i:p.idx<0?n:p.idx;
+  if(dir>0&&!p&&at>=n-1)fidStart(-1);
+  else if(dir>0&&at>=n){if(++FID.turn>=5){FID.turn=0;fidStart(-1);}}
+  else if(++FID.turn>=4){
+    FID.turn=0;const to=at+dir;
+    if(to>=n)fidStart(-1);else if(to>=0)fidStart(to);else if(!p)fidStart(at);
+  }else if(!p)fidStart(at);
+  fidMorph();
+}
 function fidTick(major){
   const n=performance.now();if(n-FID.lt<14)return;FID.lt=n;
   SND.play('ftick',major);
@@ -2842,35 +3069,86 @@ function fidTick(major){
 function fidSet(a){
   const d=FID.det,b=Math.floor(FID.a/d),f=Math.floor(a/d);
   FID.a=a;$('#fRotor').style.transform='rotate('+a+'deg)';
-  if(f!==b){FID.cnt+=Math.abs(f-b);$('#fCnt').textContent=pad(FID.cnt%10000,4);fidTick(f%6===0);}
+  if(f!==b){fidTick(f%6===0);const dir=f>b?1:-1;for(let k=Math.min(6,Math.abs(f-b));k>0;k--)fidStep(dir);}
 }
 function fidSpin(){
-  cancelAnimationFrame(FID.raf);let last=performance.now();
+  cancelAnimationFrame(FID.raf);let last=performance.now();FID.spin=true;
   const step=n=>{
     const dt=Math.min(40,n-last);last=n;
-    FID.v*=Math.exp(-dt/1100);fidSet(FID.a+FID.v*dt);
-    if(Math.abs(FID.v)>.008&&FID.open)FID.raf=requestAnimationFrame(step);
+    /* backwards the wheel is heavier, so history does not fly past */
+    /* a firmer brake near the end, so the wheel does not creep before the name forms */
+    const sp=Math.abs(FID.v);FID.v*=Math.exp(-dt/(FID.v<0?380:sp<.15?300:650));fidSet(FID.a+FID.v*dt);
+    if(Math.abs(FID.v)>.025&&FID.open)FID.raf=requestAnimationFrame(step);else{FID.spin=false;fidSettle();}
   };
   FID.raf=requestAnimationFrame(step);
 }
+function fidHalt(){cancelAnimationFrame(FID.raf);FID.spin=false;FID.v=0;}
+/* nobody has seen the finished name yet: a tap only stops the wheel */
+function fidBusy(){
+  if(!FID.pend)return false;
+  if(!FID.drag){if(FID.spin){fidHalt();fidSettle(true);}else if(FID.form)fidFinish();}
+  return true;
+}
+function fidSave(){
+  if(fidBusy())return;const cur=FID.hist[FID.i];if(!cur)return;
+  if(SV.list.some(x=>x.tx===cur.s))toast(t('sv_dup'));
+  else{SV.list.unshift({k:'fid'+cur.c,ti:cur.s,tx:cur.s,ts:Date.now()});if(SV.list.length>80)SV.list.length=80;svStore();toast(t('sv_ok'));SND.play('copy');}
+  fidMeta();
+}
+function fidCopy(){if(fidBusy())return;const cur=FID.hist[FID.i];if(cur){SND.play('copy');copyText(cur.s);}}
+function fidCat(){fidHalt();FID.cat={3:0,0:1,1:2,2:3}[FID.cat];SND.play('sw');fidNew();fidStore();}
 (()=>{
-  const w=$('#fKnob'),ang=e=>{const r=w.getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI;};
+  const w=$('#fKnob'),pos=e=>{const r=w.getBoundingClientRect();return [e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2),r.width];},
+    ang=e=>{const p=pos(e);return Math.atan2(p[1],p[0])*180/Math.PI;};
+  let hub=null;
+  /* a finger that holds the wheel still has stopped it */
+  const rest=ms=>{clearTimeout(FID.still);FID.still=setTimeout(()=>{if(FID.drag){FID.v=0;fidSettle(true);}},ms);};
   w.addEventListener('pointerdown',e=>{
     e.preventDefault();SND.unlock();try{w.setPointerCapture(e.pointerId);}catch(_){}
-    cancelAnimationFrame(FID.raf);FID.drag=true;FID.v=0;FID.pa=ang(e);FID.pt=performance.now();w.classList.add('drag');
+    const caught=FID.spin;fidHalt();
+    const p=pos(e);
+    if(!caught&&Math.hypot(p[0],p[1])<p[2]*.2){hub={x:e.clientX,y:e.clientY,t:performance.now()};SND.play('kdown');return;}
+    FID.drag=true;FID.pa=ang(e);FID.pt=performance.now();FID.sx=FID.a;w.classList.add('drag');
+    if(caught)rest(140);
   });
   w.addEventListener('pointermove',e=>{
     if(!FID.drag)return;
     const n=performance.now(),a=ang(e);let da=a-FID.pa;if(da>180)da-=360;if(da<-180)da+=360;
     FID.v=Math.max(-3,Math.min(3,FID.v*.55+(da/Math.max(1,n-FID.pt))*.45));
     FID.pa=a;FID.pt=n;fidSet(FID.a+da);
+    /* trembling under 2° does not count as turning */
+    if(Math.abs(FID.a-FID.sx)>2){FID.sx=FID.a;rest(260);}
   });
-  const up=()=>{
-    if(!FID.drag)return;FID.drag=false;w.classList.remove('drag');
+  const up=e=>{
+    if(hub){const h=hub;hub=null;
+      if(e.type==='pointerup'&&Math.hypot(e.clientX-h.x,e.clientY-h.y)<14&&performance.now()-h.t<600)fidCat();else fidSettle(true);return;}
+    if(!FID.drag)return;FID.drag=false;w.classList.remove('drag');clearTimeout(FID.still);
     if(performance.now()-FID.pt>90)FID.v=0;
-    if(Math.abs(FID.v)>.03)fidSpin();
+    if(Math.abs(FID.v)>.03)fidSpin();else if(FID.pend&&FID.pend.done)fidLock();else fidSettle(true);
   };
   w.addEventListener('pointerup',up);w.addEventListener('pointercancel',up);
+  /* display: tap saves, a long press copies on release (the clipboard needs the finger's own gesture) */
+  const d=$('#fDisp');let press=null,hl=0;
+  const drop=()=>{clearTimeout(hl);press=null;d.classList.remove('hold');if(FID.open)fidMeta();};
+  d.addEventListener('pointerdown',e=>{SND.unlock();SND.play('kdown');press={x:e.clientX,y:e.clientY,t:performance.now()};
+    clearTimeout(hl);hl=setTimeout(()=>{if(press){d.classList.add('hold');$('#fHint').textContent=t('fid_rel');SND.play('ftick',true);}},500);});
+  d.addEventListener('pointermove',e=>{if(press&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>16)drop();});
+  d.addEventListener('pointerup',()=>{if(!press)return;const long=performance.now()-press.t>=500;drop();if(long)fidCopy();else fidSave();});
+  d.addEventListener('pointercancel',drop);d.addEventListener('contextmenu',e=>e.preventDefault());
+  d.addEventListener('click',e=>{if(e.detail===0)fidSave();});
+  /* desktop: mouse wheel turns the knob, arrows step, space flings */
+  let wt=0;
+  $('#fid').addEventListener('wheel',e=>{e.preventDefault();SND.unlock();fidHalt();
+    fidSet(FID.a+Math.max(-45,Math.min(45,(e.deltaY||e.deltaX)*(e.deltaMode?12:.3))));
+    clearTimeout(wt);wt=setTimeout(()=>{wt=0;fidSettle();},220);},{passive:false});
+  document.addEventListener('keydown',e=>{
+    if(!FID.open||e.metaKey||e.ctrlKey||e.altKey)return;
+    const k=e.key;
+    if(k==='ArrowRight'||k==='ArrowUp'){e.preventDefault();fidHalt();if(FID.pend)fidFinish();else if(FID.i<FID.hist.length-1){FID.i++;fidDraw();fidStore();}else fidNew();fidSet(FID.a);}
+    else if(k==='ArrowLeft'||k==='ArrowDown'){e.preventDefault();fidHalt();fidFinish();fidBack();}
+    else if(k===' '){e.preventDefault();SND.unlock();FID.v=1.4;fidSpin();}
+    else if(k.toLowerCase()==='c')fidCat();
+  });
   let mk=[];
   $('.mark').addEventListener('click',()=>{
     const n=performance.now();mk=mk.filter(x=>n-x<1400);mk.push(n);
@@ -2879,16 +3157,18 @@ function fidSpin(){
 })();
 function openFid(){
   if(FID.open||$('#boot'))return;
-  FID.open=true;$('#fid').hidden=false;
+  FID.open=true;$('#fid').hidden=false;FID.v=0;
   document.documentElement.style.overflow='hidden';
   try{$('.device').inert=true;}catch(e){}
   $('#fidClose').setAttribute('aria-label',t('fid_close'));
+  if(FID.hist.length)fidDraw();else fidNew();
+  fidMeta();
   SND.play('copy');
   try{$('#fidClose').focus({preventScroll:true});}catch(e){}
 }
 function closeFid(){
   if(!FID.open)return;
-  FID.open=false;FID.drag=false;cancelAnimationFrame(FID.raf);
+  fidHalt();clearTimeout(FID.still);fidFinish();FID.open=false;FID.drag=false;
   $('#fid').hidden=true;document.documentElement.style.overflow='';
   try{$('.device').inert=false;}catch(e){}
 }
@@ -2923,13 +3203,13 @@ runBoot();
 
 /* ---- companion link: jump between Producer / Sequential / Patch with genre and mood in the URL ---- */
 const LK={PC2SC:{tech:'TECHNO',techno:'TECHNO',hard:'TECHNO',acid:'TECHNO',house:'HOUSE',mini:'HOUSE',dub:'DUB',amb:'AMBIENT',drone:'AMBIENT',elec:'ELECTRO',idm:'IDM',dnb:'DNB',trance:'TRANCE',psy:'TRANCE',synth:'SYNTHWAVE',vapor:'SYNTHWAVE',breaks:'BREAKS',jungle:'JUNGLE',ukg:'UKG',dubstep:'DUBSTEP',ebm:'EBM',dark:'EBM',italo:'DISCO',foot:'FOOTWORK'},SC2PC:{TECHNO:'techno',HOUSE:'house',DNB:'dnb',UKG:'ukg',TRAP:'boom',ELECTRO:'elec',AMBIENT:'amb',DUB:'dub',FOOTWORK:'foot',BREAKS:'breaks',TRANCE:'trance',SYNTHWAVE:'synth',DUBSTEP:'dubstep',JUNGLE:'jungle',DISCO:'italo',GABBER:'hard',EBM:'ebm',AMAPIANO:'house',IDM:'idm'},PCM:{lofi:['warm','keys'],tech:['aggr','bass'],amb:['calm','pad'],dub:['dreamy','pad'],elec:['dry','bass'],idm:['evolve','pluck'],trip:['dark','keys'],dnb:['dirty','bass'],acid:['dirty','bass'],dark:['dark','pad'],mini:['dry','pluck'],drone:['dark','drone'],house:['warm','keys'],techno:['dark','bass'],hard:['aggr','bass'],trance:['bright','lead'],psy:['evolve','lead'],synth:['bright','pad'],vapor:['dreamy','pad'],breaks:['dirty','bass'],jungle:['dirty','bass'],ukg:['warm','bass'],dubstep:['dirty','bass'],boom:['warm','keys'],foot:['dry','bass'],ebm:['dirty','bass'],down:['warm','pad'],italo:['bright','lead']},SCX:{TRAP:['dark','bass'],LATIN:['warm','keys'],KRAUT:['evolve','lead'],AFRO:['warm','keys'],DRILL:['dark','bass'],REGGAETON:['dry','bass'],JERSEY:['dirty','bass'],DANCEHALL:['dry','bass']},
-  apps:[['pc','PRODUCER','/producer-companion/'],['sc','SEQUENTIAL','/sequential-companion/'],['pt','PATCH','/patch-companion/']],me:'pc'};
-const lkCtx=t=>{const g=state.genre,o={};if(state.bpm)o.bpm=state.bpm;if(t==='sc'&&LK.PC2SC[g])o.g=LK.PC2SC[g];if(t==='pt'&&LK.PCM[g]){o.mood=LK.PCM[g][0];o.type=LK.PCM[g][1];}return o;};
+  apps:[['pc','PRODUCER','/producer-companion/'],['sc','SEQUENTIAL','/sequential-companion/'],['pt','PATCH','/patch-companion/'],['cc','CHORD','/chord-companion/']],me:'pc'};
+const lkCtx=t=>{const g=state.genre,o={};if(state.bpm)o.bpm=state.bpm;if(t==='cc'){const v=state.vibe,id=(v&&v.g&&v.g.id)||g;if(id)o.g=id;if(v){if(!o.bpm&&v.bpm)o.bpm=v.bpm;if(v.root>=0){o.key=v.root;o.mode=v.modeId;}}}if(t==='sc'&&LK.PC2SC[g])o.g=LK.PC2SC[g];if(t==='pt'&&LK.PCM[g]){o.mood=LK.PCM[g][0];o.type=LK.PCM[g][1];}return o;};
 const lkUrl=t=>{const a=LK.apps.find(x=>x[0]===t),q=new URLSearchParams(lkCtx(t)).toString();return (location.protocol==='file:'?'..':location.origin)+a[2]+(q?'?'+q:'');};
 window.__lkUrl=lkUrl;
 (function(){const el=document.getElementById('lkRow');if(!el)return;el.innerHTML=LK.apps.map(a=>a[0]===LK.me?'<b>'+a[1]+'</b>':'<a href="'+a[2]+'" data-lk="'+a[0]+'">'+a[1]+'</a>').join(' · ');
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-lk]');if(!a)return;e.preventDefault();location.href=lkUrl(a.dataset.lk);});})();
-(function(){const q=new URLSearchParams(location.search),g=q.get('g'),b=+q.get('bpm');if(!g&&!b)return;try{const id=LK.SC2PC[g];if(id&&typeof G==='function'&&G(id))setGenre(id);if(b>=40&&b<=180)setBpm(b);}catch(e){}history.replaceState(null,'',location.pathname);})();
+(function(){const q=new URLSearchParams(location.search),g=q.get('g'),b=+q.get('bpm');if(!g&&!b)return;try{const id=LK.SC2PC[g]||g;if(id&&typeof G==='function'&&G(id))setGenre(id);if(b>=40&&b<=180)setBpm(b);}catch(e){}history.replaceState(null,'',location.pathname);})();
 })();
 </script>
 <script>if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
